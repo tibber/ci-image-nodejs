@@ -7,7 +7,9 @@ RUN sudo apt-get update && \
 # Install kiota (default version; consumers can override by installing a different version in their CI step)
 # renovate: datasource=github-releases depName=microsoft/kiota
 ENV KIOTA_VERSION=v1.34.1
-RUN curl -sSL https://github.com/microsoft/kiota/releases/download/${KIOTA_VERSION}/linux-x64.zip -o kiota.zip && \
+# --retry-all-errors: GitHub can answer a release download with a non-standard 618 (jwt:expired),
+# which plain --retry does not retry. Each retry starts again from github.com and gets a fresh link.
+RUN curl -fsSL --retry 5 --retry-all-errors --retry-delay 2 https://github.com/microsoft/kiota/releases/download/${KIOTA_VERSION}/linux-x64.zip -o kiota.zip && \
     sudo unzip -o kiota.zip -d /usr/local/bin && \
     sudo chmod +x /usr/local/bin/kiota && \
     rm -f kiota.zip
