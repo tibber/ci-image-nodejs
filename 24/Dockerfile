@@ -1,4 +1,4 @@
-FROM cimg/node:24.22.3@sha256:88cf1a521455f70a79b81fd46bd4e51ebdae03dfae34b85d13f21d868960bee3
+FROM cimg/node:24.24.0@sha256:e7374b23330ae94886184728a14a43c56cd1759754e0cc20db88b3fa04db07db
 
 RUN sudo apt-get update && \
     sudo apt-get -y install gettext-base && \
